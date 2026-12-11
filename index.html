@@ -78,7 +78,10 @@ html[data-lang="it"] [lang="en"], html[data-lang="en"] [lang="it"], html:not([da
 .nav .wrap { display: flex; align-items: center; gap: 20px; height: 54px; }
 .brand { font-family: var(--f-sign); font-stretch: 62%; font-weight: 900; font-size: 1.5rem; text-transform: uppercase; color: var(--bone); text-decoration: none; letter-spacing: .02em; white-space: nowrap; }
 .brand b { color: var(--ketchup); font-weight: 900; }
-.links { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; flex: 1; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.links { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; flex: 1 1 0; min-width: 0; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.links::-webkit-scrollbar { display: none; }
+.navr { display: flex; align-items: center; gap: 12px; margin-left: auto; flex: none; }
+@media (min-width: 1260px) { .navr { margin-right: -36px; } }
 .links a { font-family: var(--f-tape); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); text-decoration: none; white-space: nowrap; padding: 4px 0; }
 .links a:hover, .links a.cur { color: var(--mustard); }
 .lang { display: flex; border: 1px solid var(--line); flex: none; }
@@ -399,6 +402,16 @@ ol.num li::before { content: counter(n, decimal-leading-zero); font-family: var(
 .three h3 { font-family: var(--f-tape); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ketchup); margin: 0 0 10px; }
 .three p { font-size: 1rem; }
 
+/* about us */
+.team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 32px); }
+@media (max-width: 860px) { .team { grid-template-columns: minmax(0, 1fr); } }
+.team li { display: grid; gap: 14px; align-content: start; padding: 26px 24px 28px; background: var(--night-2); border: 1px solid var(--line); border-top: 3px solid var(--ketchup); transition: border-color .25s, transform .35s var(--ease); }
+.team li:hover { border-color: var(--mustard); transform: translateY(-3px); }
+.team .role { font-family: var(--f-tape); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mustard); }
+.team h3 { font-size: clamp(2rem, 3.4vw, 2.6rem); }
+.team .btn { justify-self: start; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-top: 8px; }
+.team .btn::after { content: "\2197"; font-size: 1.1em; }
+
 footer { padding-block: 40px 64px; font-family: var(--f-tape); font-size: .8rem; letter-spacing: .06em; color: var(--dim); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; }
 footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -434,10 +447,13 @@ footer a:hover { color: var(--mustard); }
       <a class="only-game" href="#polizia"><span lang="it">Polizia</span><span lang="en">Police</span></a>
       <a class="only-game" href="#soldi"><span lang="it">Soldi</span><span lang="en">Money</span></a>
       <a class="only-game" href="#mercato"><span lang="it">Mercato</span><span lang="en">Market</span></a>
+      <a href="#about"><span lang="it">Chi siamo</span><span lang="en">About us</span></a>
       <a class="only-game to-pub" href="#publisher"><span lang="it">Per i publisher</span><span lang="en">For publishers</span></a>
     </div>
-    <a class="steam-mini" href="STEAM_URL_QUI" target="_blank" rel="noopener">Steam</a>
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-set="it" aria-pressed="false">IT</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+    <div class="navr">
+      <a class="steam-mini" href="STEAM_URL_QUI" target="_blank" rel="noopener">Steam</a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-set="it" aria-pressed="false">IT</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+    </div>
   </div>
 </nav>
 
@@ -976,6 +992,34 @@ footer a:hover { color: var(--mustard); }
   </div>
 </section>
 </div>
+
+<!-- ABOUT US -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="kick"><span lang="it">Chi siamo</span><span lang="en">About us</span></p>
+      <h2 class="sign"><span lang="it">Tre persone dietro il bancone</span><span lang="en">Three people behind the counter</span></h2>
+      <p class="lead"><span lang="it">Siamo <b>UroboroStudio</b>, il team indipendente di Tony Randazzo. Stiamo lavorando a <b>The Butcher</b> in tre: ognuno segue una parte del gioco, dal codice ai modelli al suono.</span><span lang="en">We are <b>UroboroStudio</b>, Tony Randazzo's independent team. There are three of us working on <b>The Butcher</b>, each covering one part of the game, from code to models to sound.</span></p>
+    </div>
+    <ul class="team">
+      <li class="rv" style="--i:0">
+        <p class="role">Game Developer</p>
+        <h3 class="sign">Tony Randazzo</h3>
+        <a class="btn" href="PORTFOLIO_TONY_QUI" target="_blank" rel="noopener"><span lang="it">Vedi il portfolio</span><span lang="en">View portfolio</span></a>
+      </li>
+      <li class="rv" style="--i:1">
+        <p class="role">3D Artist</p>
+        <h3 class="sign">Ansh Gupta</h3>
+        <a class="btn" href="PORTFOLIO_ANSH_QUI" target="_blank" rel="noopener"><span lang="it">Vedi il portfolio</span><span lang="en">View portfolio</span></a>
+      </li>
+      <li class="rv" style="--i:2">
+        <p class="role">Sound Designer</p>
+        <h3 class="sign">Samuele Belotti</h3>
+        <a class="btn" href="PORTFOLIO_SAMUELE_QUI" target="_blank" rel="noopener"><span lang="it">Vedi il portfolio</span><span lang="en">View portfolio</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">

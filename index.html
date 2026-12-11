@@ -15,6 +15,8 @@
   try { l = localStorage.getItem("bbb-lang") || ""; } catch (e) {}
   if (l !== "it" && l !== "en") l = (navigator.language || "en").toLowerCase().indexOf("it") === 0 ? "it" : "en";
   d.setAttribute("data-lang", l); d.setAttribute("lang", l);
+  var h = (location.hash || "").slice(1);
+  d.setAttribute("data-view", (h === "publisher" || h === "ostacolo" || h === "richiesta" || h === "roadmap" || h === "contatti") ? "publisher" : "game");
 })();
 </script>
 <style>
@@ -80,6 +82,35 @@ html[data-lang="it"] [lang="en"], html[data-lang="en"] [lang="it"], html:not([da
 .lang { display: flex; border: 1px solid var(--line); flex: none; }
 .lang button { font: 700 .8rem var(--f-tape); letter-spacing: .08em; background: none; color: var(--dim); border: 0; padding: 5px 9px; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--mustard); color: var(--night); }
+
+/* Steam call to action */
+.cta { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
+.btn.steam { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.05rem; padding: 16px 28px; line-height: 1.1; }
+.btn.steam::after { content: "\2197"; font-size: 1.1em; }
+.btn.steam.wish { background: rgba(13,11,10,.55); color: var(--mustard); border: 2px solid var(--mustard); padding: 14px 26px; }
+.btn.steam.wish:hover { background: var(--mustard); color: var(--night); }
+.nav .steam-mini { font: 700 .8rem var(--f-tape); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; background: var(--mustard); color: var(--night); padding: 7px 12px; white-space: nowrap; flex: none; }
+.proto a { color: var(--bone); }
+.proto { font-family: var(--f-tape); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mustard); margin-top: -8px; }
+.btn.mail { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.05rem; padding: 16px 28px; line-height: 1.1; background: var(--ketchup); color: var(--bone); }
+.btn.mail::after { content: "\2709"; font-size: 1.1em; }
+.contact { text-align: center; }
+.contact .wrap { display: grid; gap: 22px; justify-items: center; }
+.contact .lead { max-width: 52ch; }
+.contact .kick { justify-content: center; }
+.contact .addr { font-family: var(--f-tape); letter-spacing: .06em; color: var(--ink); }
+.links a.to-pub { color: var(--mustard); border: 1px solid var(--mustard); padding: 4px 10px; }
+.links a.to-pub:hover { background: var(--mustard); color: var(--night); }
+
+/* two screens: the game and the ask to publishers */
+html.js:not([data-view="publisher"]) #view-publisher,
+html.js[data-view="publisher"] #view-game,
+html.js[data-view="publisher"] .only-game,
+html.js:not([data-view="publisher"]) .only-pub { display: none; }
+.pubtop { padding-block: clamp(36px, 6vw, 72px) 0; }
+.pubtop .wrap { display: grid; gap: 22px; }
+.pubtop .back { font-family: var(--f-tape); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; justify-self: start; }
+.pubtop .lead { max-width: 60ch; }
 
 /* hero */
 .hero { position: relative; min-height: min(92vh, 860px); display: grid; align-items: end; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -386,29 +417,40 @@ footer a:hover { color: var(--mustard); }
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
     <div class="links">
-      <a href="#joe">Joe</a>
-      <a href="#mente"><span lang="it">Mente</span><span lang="en">Mind</span></a>
-      <a href="#ciclo"><span lang="it">Ciclo</span><span lang="en">Loop</span></a>
-      <a href="#giornata"><span lang="it">Giornata</span><span lang="en">Day</span></a>
-      <a href="#clienti"><span lang="it">Clienti</span><span lang="en">Customers</span></a>
-      <a href="#bancone"><span lang="it">Bancone</span><span lang="en">Counter</span></a>
-      <a href="#sanita"><span lang="it">Sanità</span><span lang="en">Sanity</span></a>
-      <a href="#polizia"><span lang="it">Polizia</span><span lang="en">Police</span></a>
-      <a href="#soldi"><span lang="it">Soldi</span><span lang="en">Money</span></a>
-      <a href="#mercato"><span lang="it">Mercato</span><span lang="en">Market</span></a>
-      <a href="#richiesta"><span lang="it">Richiesta</span><span lang="en">The ask</span></a>
-      <a href="#roadmap">Roadmap</a>
+      <a class="only-pub" href="#top"><span lang="it">← Il gioco</span><span lang="en">← The game</span></a>
+      <a class="only-pub" href="#ostacolo"><span lang="it">Ostacolo</span><span lang="en">Obstacle</span></a>
+      <a class="only-pub" href="#richiesta"><span lang="it">Richiesta</span><span lang="en">The ask</span></a>
+      <a class="only-pub" href="#roadmap">Roadmap</a>
+      <a class="only-pub to-pub" href="#contatti"><span lang="it">Contatti</span><span lang="en">Contact</span></a>
+      <a class="only-game" href="#joe">Joe</a>
+      <a class="only-game" href="#mente"><span lang="it">Mente</span><span lang="en">Mind</span></a>
+      <a class="only-game" href="#ciclo"><span lang="it">Ciclo</span><span lang="en">Loop</span></a>
+      <a class="only-game" href="#giornata"><span lang="it">Giornata</span><span lang="en">Day</span></a>
+      <a class="only-game" href="#clienti"><span lang="it">Clienti</span><span lang="en">Customers</span></a>
+      <a class="only-game" href="#bancone"><span lang="it">Bancone</span><span lang="en">Counter</span></a>
+      <a class="only-game" href="#sanita"><span lang="it">Sanità</span><span lang="en">Sanity</span></a>
+      <a class="only-game" href="#polizia"><span lang="it">Polizia</span><span lang="en">Police</span></a>
+      <a class="only-game" href="#soldi"><span lang="it">Soldi</span><span lang="en">Money</span></a>
+      <a class="only-game" href="#mercato"><span lang="it">Mercato</span><span lang="en">Market</span></a>
+      <a class="only-game to-pub" href="#publisher"><span lang="it">Per i publisher</span><span lang="en">For publishers</span></a>
     </div>
+    <a class="steam-mini" href="STEAM_URL_QUI" target="_blank" rel="noopener">Steam</a>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-set="it" aria-pressed="false">IT</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
   </div>
 </nav>
 
+<div id="view-game">
 <header class="hero" id="top">
   <div class="bg"><img src="img/shop-wide.jpg" data-it="Il locale di Joe alle 20:02 del primo giorno: un cliente attraversa la sala verso il bancone" data-en="Joe's diner at 8:02 p.m. on day one: a customer crosses the room to the counter" alt=""></div>
   <div class="wrap">
     <h1 class="sign"><span class="l1">The </span><span class="neon" aria-label="Butcher"><span>B</span><span>U</span><span class="f1">T</span><span>C</span><span>H</span><span class="f2">E</span><span>R</span></span></h1>
     <p class="tagline"><span lang="it">Per quanti giorni pensi di riuscire a mantenere la sanità?</span><span lang="en">How many days do you think you can keep your sanity?</span></p>
-    <p class="logline"><span lang="it">Joe gestisce una paninoteca notturna sudicia e chiacchiera con chiunque entri. Chi gli manca di rispetto finisce nei burger del giorno dopo. Un horror psicologico roguelike in prima persona: non sei la vittima, sei lo psicopatico, un uomo solo che uccide per restare lucido e a ogni notte perde un altro pezzo della sua umanità. Non esiste un ultimo giorno: la partita finisce quando ti prendono, e conta solo fin dove sei arrivato.</span><span lang="en">Joe runs a filthy late-night burger joint and chats with everyone who walks in. The ones who slight him end up in tomorrow's patties. A first-person psychological horror roguelike: you are not the victim, you are the psychopath, a lonely man who kills to stay sane and loses another piece of his humanity every night. There is no last day: the run ends when they catch you, and all that counts is how far you got.</span></p>
+    <div class="cta">
+      <a class="btn steam" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Prova la demo su Steam</span><span lang="en">Play the demo on Steam</span></a>
+      <a class="btn steam wish" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Aggiungi alla wishlist</span><span lang="en">Add to wishlist</span></a>
+    </div>
+    <p class="proto"><span lang="it">Il playtest su Steam è la versione più completa. Il primo prototipo, presentato ai game jam, è su <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span><span lang="en">The Steam playtest is the most complete version. The first prototype, shown at game jams, is on <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span></p>
+    <p class="logline"><span lang="it">Joe gestisce una paninoteca notturna sudicia e chiacchiera con chiunque entri. Chi gli manca di rispetto finisce nei burger del giorno dopo. Un horror psicologico roguelike in prima persona: non sei la vittima, sei lo psicopatico, un uomo solo che uccide per restare lucido e a ogni notte perde un altro pezzo della sua umanità. Man mano che la sanità cala arrivano le allucinazioni visive: quando ti volti, lo spazio intorno a te è cambiato, e il giocatore perde l'orientamento. Non esiste un ultimo giorno: la partita finisce quando ti prendono, e conta solo fin dove sei arrivato.</span><span lang="en">Joe runs a filthy late-night burger joint and chats with everyone who walks in. The ones who slight him end up in tomorrow's patties. A first-person psychological horror roguelike: you are not the victim, you are the psychopath, a lonely man who kills to stay sane and loses another piece of his humanity every night. As sanity drops, visual hallucinations set in: when you turn around, the space around you has changed, and the player loses their bearings. There is no last day: the run ends when they catch you, and all that counts is how far you got.</span></p>
     <p class="facts"><span><span lang="it">Horror psicologico</span><span lang="en">Psychological horror</span></span><span>Roguelike</span><span>Splatter · stealth</span><span><span lang="it">Gestionale</span><span lang="en">Management</span></span><span><span lang="it">Prima persona</span><span lang="en">First person</span></span><span>PC · Steam Deck</span><span>Unreal Engine 5</span><span>PEGI 16</span></p>
   </div>
 </header>
@@ -826,6 +868,47 @@ footer a:hover { color: var(--mustard); }
     </div>
   </div>
 </section>
+</div>
+
+<div id="view-publisher">
+<header class="pubtop sec paper" id="publisher" style="border-bottom:0">
+  <div class="wrap">
+    <a class="back" href="#top"><span lang="it">← Torna al gioco</span><span lang="en">← Back to the game</span></a>
+    <p class="kick"><span lang="it">Per i publisher</span><span lang="en">For publishers</span></p>
+    <p class="lead"><span lang="it">Perché siamo fermi, cosa chiediamo, come lo spendiamo e in che ordine arriva il gioco. Prima di leggere puoi provare la demo. Se ti piace, vogliamo sentirti.</span><span lang="en">Why we are stuck, what we ask for, how we spend it and the order the game comes together. You can try the demo before reading. If you like what you see, we want to hear from you.</span></p>
+    <div class="cta">
+      <a class="btn steam" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Prova la demo su Steam</span><span lang="en">Play the demo on Steam</span></a>
+      <a class="btn steam wish" style="color:var(--ink);border-color:var(--ink);background:none" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Aggiungi alla wishlist</span><span lang="en">Add to wishlist</span></a>
+      <a class="btn mail" href="mailto:uroborostudio.indie.games@gmail.com?subject=The%20Butcher%20-%20Publisher"><span lang="it">Contattaci</span><span lang="en">Contact us</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- BLOCKER -->
+<section class="sec" id="ostacolo">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="kick">13 · <span lang="it">Dove siamo bloccati</span><span lang="en">Where we are stuck</span></p>
+      <h2 class="sign"><span lang="it">Ci manca il tempo</span><span lang="en">We are short on time</span></h2>
+    </div>
+    <div class="cols">
+      <div class="rv">
+        <p class="lead"><span lang="it">Il principale ostacolo è il tempo. Attualmente sviluppiamo <b>The Butcher</b> parallelamente ai nostri impegni lavorativi e universitari (siamo tutti poco più che ventenni), riuscendo a dedicarci al progetto soltanto durante le serate e i fine settimana, spesso in brevi sessioni di lavoro anziché con una continuità effettiva.</span><span lang="en">The main obstacle is time. We are developing <b>The Butcher</b> alongside our jobs and university studies (we are all in our early twenties), and we can only work on it in the evenings and at weekends, often in short sessions rather than with real continuity.</span></p>
+        <p class="lead" style="margin-top:18px"><span lang="it">Ciò che ci manca è la possibilità di lavorare al gioco a tempo pieno, senza continue interruzioni. Un finanziamento che ci permetta di coprire i nostri stipendi ci consentirebbe di passare da uno sviluppo frammentato a una produzione costante e organizzata, concentrandoci sui contenuti, sulla rifinitura del gioco e sulle sessioni di playtesting, senza dover continuamente riprendere il filo del lavoro interrotto.</span><span lang="en">What we lack is the chance to work on the game full time, without constant interruptions. Funding that covers our salaries would let us move from fragmented development to steady, organised production, focusing on content, polish and playtesting sessions, without having to keep picking up the thread of interrupted work.</span></p>
+        <p class="lead" style="margin-top:18px"><span lang="it">È proprio questa continuità che ci permetterebbe di trasformare un prototipo già solido in un gioco completo e rifinito.</span><span lang="en">That continuity is exactly what would let us turn an already solid prototype into a complete, polished game.</span></p>
+      </div>
+      <div class="rv" style="--i:1">
+        <p class="kick"><span lang="it">Rispetto alla versione completa ci mancano</span><span lang="en">Compared with the full game we still lack</span></p>
+        <ol class="num">
+          <li><span><span lang="it">Le grafiche finali.</span><span lang="en">Final art.</span></span></li>
+          <li><span><span lang="it">Una storia più approfondita e personaggi ad hoc.</span><span lang="en">A deeper story and purpose-made characters.</span></span></li>
+          <li><span><span lang="it">Una cinematica.</span><span lang="en">A cinematic.</span></span></li>
+          <li><span><span lang="it">Più dettagli nel mondo di gioco.</span><span lang="en">More detail in the game world.</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ASK -->
 <section class="sec paper" id="richiesta" style="border-top:1px solid var(--paper-2)">
@@ -833,7 +916,8 @@ footer a:hover { color: var(--mustard); }
     <div class="ask">
       <p class="amount rv">€260K<small><span lang="it">20 mesi · fondi e supporto</span><span lang="en">20 months · funding and support</span></small></p>
       <div class="stack rv" style="--i:1">
-        <p class="kick">13 · <span lang="it">La richiesta</span><span lang="en">The ask</span></p>
+        <p class="kick">14 · <span lang="it">La richiesta</span><span lang="en">The ask</span></p>
+        <ol class="num">
           <li><span><span lang="it">Fondi per portare avanti lo sviluppo, pagati a milestone.</span><span lang="en">Funding to carry development forward, paid per milestone.</span></span></li>
           <li><span><span lang="it">Supporto nello sviluppo.</span><span lang="en">Support in development.</span></span></li>
           <li><span><span lang="it">Supporto nel marketing.</span><span lang="en">Support in marketing.</span></span></li>
@@ -848,10 +932,10 @@ footer a:hover { color: var(--mustard); }
 <section class="sec" id="roadmap">
   <div class="wrap">
     <div class="head rv">
-      <p class="kick">14 · <span lang="it">Roadmap, budget</span><span lang="en">Roadmap, budget</span></p>
+      <p class="kick">15 · <span lang="it">Roadmap, budget</span><span lang="en">Roadmap, budget</span></p>
       <h2 class="sign"><span lang="it">Prima il pubblico, poi il gioco finito</span><span lang="en">Audience first, then the finished game</span></h2>
       <p class="lead"><span lang="it">Oggi, senza publisher, usciamo su Steam con un playtest e costruiamo la community. Raggiunta una soglia di wishlist e di pubblico attivo, con un publisher, chiudiamo la versione finale: venti mesi dalla firma al lancio, ogni consegna sblocca la rata successiva. Poi si decide insieme il seguito.</span><span lang="en">Today, without a publisher, we go out on Steam with a playtest and build the community. Once we reach a threshold of wishlists and active players, with a publisher, we finish the full game: twenty months from signing to launch, each delivery unlocks the next payment. Then we decide the next steps together.</span></p>
-      <p class="dim rv" style="margin-top:14px"><span lang="it">Esiste già un prototipo giocabile, presentato in alcune game jam su <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>. Il playtest su Steam è in arrivo: a un publisher interessato possiamo dare una chiave di accesso per provarlo prima del lancio pubblico.</span><span lang="en">A playable prototype already exists, presented in a few game jams on <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>. The Steam playtest is coming soon: we can give an interested publisher an access key to try it before the public launch.</span></p>
+      <p class="dim rv" style="margin-top:14px"><span lang="it">Su <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a> c'è il primo prototipo, presentato in alcune game jam. Il playtest su Steam è la versione più completa.</span><span lang="en">On <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a> there is the first prototype, shown at a few game jams. The Steam playtest is the most complete version.</span></p>
     </div>
     <div class="road rv">
       <div style="--i:0"><p class="m"><span lang="it">Adesso · senza publisher</span><span lang="en">Now · no publisher</span></p><h3><span lang="it">Playtest su Steam</span><span lang="en">Steam playtest</span></h3><ul><li><span lang="it">versione playtest per Windows e Linux</span><span lang="en">playtest build for Windows and Linux</span></li><li><span lang="it">compatibile con Steam Deck</span><span lang="en">Steam Deck compatible</span></li><li><span lang="it">grafiche provvisorie</span><span lang="en">placeholder art</span></li><li><span lang="it">pagina Steam e wishlist</span><span lang="en">Steam page and wishlists</span></li></ul><p class="gate">◆ <span lang="it">playtest pubblico</span><span lang="en">public playtest</span></p></div>
@@ -879,6 +963,17 @@ footer a:hover { color: var(--mustard); }
     </div>
   </div>
 </section>
+<!-- CONTACT -->
+<section class="sec paper contact" id="contatti">
+  <div class="wrap">
+    <p class="kick rv">16 · <span lang="it">Contatti</span><span lang="en">Contact</span></p>
+    <h2 class="sign rv"><span lang="it">Se sei un publisher, scrivici</span><span lang="en">If you are a publisher, write to us</span></h2>
+    <p class="lead rv"><span lang="it">Siamo alla ricerca di un publisher e vogliamo che ci contatti. Provata la demo, scrivici: ti rispondiamo noi, direttamente.</span><span lang="en">We are looking for a publisher and we want you to get in touch. Once you have tried the demo, write to us: we answer directly.</span></p>
+    <a class="btn mail rv" href="mailto:uroborostudio.indie.games@gmail.com?subject=The%20Butcher%20-%20Publisher"><span lang="it">Scrivici una email</span><span lang="en">Send us an email</span></a>
+    <p class="addr rv">uroborostudio.indie.games@gmail.com</p>
+  </div>
+</section>
+</div>
 
 <footer>
   <div class="wrap">
@@ -911,6 +1006,23 @@ footer a:hover { color: var(--mustard); }
     var l = this.getAttribute("data-set"); applyLang(l);
     try { localStorage.setItem("bbb-lang", l); } catch (e) {}
   });
+
+  /* two screens: game / publisher ask, driven by the hash */
+  var PUB = { publisher: 1, ostacolo: 1, richiesta: 1, roadmap: 1, contatti: 1 };
+  function route(first) {
+    var h = (location.hash || "").slice(1);
+    var view = PUB[h] ? "publisher" : "game";
+    var changed = root.getAttribute("data-view") !== view;
+    root.setAttribute("data-view", view);
+    var el = h && h !== "publisher" ? document.getElementById(h) : null;
+    if (el && el.offsetParent !== null) {
+      if (changed || first) el.scrollIntoView();
+    } else if (changed || (!first && (h === "publisher" || h === "top"))) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+  window.addEventListener("hashchange", function () { route(false); });
+  route(true);
 
   /* reveal on scroll */
   var rv = document.querySelectorAll(".rv");

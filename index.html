@@ -18,7 +18,7 @@
   if (l !== "it" && l !== "en") l = (navigator.language || "en").toLowerCase().indexOf("it") === 0 ? "it" : "en";
   d.setAttribute("data-lang", l); d.setAttribute("lang", l);
   var h = (location.hash || "").slice(1);
-  d.setAttribute("data-view", (h === "publisher" || h === "ostacolo" || h === "richiesta" || h === "roadmap" || h === "contatti") ? "publisher" : "game");
+  d.setAttribute("data-view", (h === "publisher" || h === "ostacolo" || h === "mercato" || h === "richiesta" || h === "roadmap" || h === "contatti") ? "publisher" : "game");
 })();
 </script>
 <style>
@@ -434,6 +434,7 @@ footer a:hover { color: var(--mustard); }
     <div class="links">
       <a class="only-pub" href="#top"><span lang="it">← Il gioco</span><span lang="en">← The game</span></a>
       <a class="only-pub" href="#ostacolo"><span lang="it">Ostacolo</span><span lang="en">Obstacle</span></a>
+      <a class="only-pub" href="#mercato"><span lang="it">Mercato</span><span lang="en">Market</span></a>
       <a class="only-pub" href="#richiesta"><span lang="it">Richiesta</span><span lang="en">The ask</span></a>
       <a class="only-pub" href="#roadmap">Roadmap</a>
       <a class="only-pub to-pub" href="#contatti"><span lang="it">Contatti</span><span lang="en">Contact</span></a>
@@ -446,7 +447,6 @@ footer a:hover { color: var(--mustard); }
       <a class="only-game" href="#sanita"><span lang="it">Sanità</span><span lang="en">Sanity</span></a>
       <a class="only-game" href="#polizia"><span lang="it">Polizia</span><span lang="en">Police</span></a>
       <a class="only-game" href="#soldi"><span lang="it">Soldi</span><span lang="en">Money</span></a>
-      <a class="only-game" href="#mercato"><span lang="it">Mercato</span><span lang="en">Market</span></a>
       <a href="#about"><span lang="it">Chi siamo</span><span lang="en">About us</span></a>
       <a class="only-game to-pub" href="#publisher"><span lang="it">Per i publisher</span><span lang="en">For publishers</span></a>
     </div>
@@ -464,7 +464,7 @@ footer a:hover { color: var(--mustard); }
     <h1 class="sign"><span class="l1">The </span><span class="neon" aria-label="Butcher"><span>B</span><span>U</span><span class="f1">T</span><span>C</span><span>H</span><span class="f2">E</span><span>R</span></span></h1>
     <p class="tagline"><span lang="it">Per quanti giorni pensi di riuscire a mantenere la sanità?</span><span lang="en">How many days do you think you can keep your sanity?</span></p>
     <div class="cta">
-      <a class="btn steam" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Prova la demo su Steam</span><span lang="en">Play the demo on Steam</span></a>
+      <a class="btn steam" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Partecipa al playtest su Steam</span><span lang="en">Join the playtest on Steam</span></a>
       <a class="btn steam wish" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Aggiungi alla wishlist</span><span lang="en">Add to wishlist</span></a>
     </div>
     <p class="proto"><span lang="it">Il playtest su Steam è la versione più completa. Il primo prototipo, presentato ai game jam, è su <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span><span lang="en">The Steam playtest is the most complete version. The first prototype, shown at game jams, is on <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span></p>
@@ -820,28 +820,30 @@ footer a:hover { color: var(--mustard); }
   </div>
 </section>
 
-<!-- ART & AUDIO -->
-<section class="sec" id="arte">
+</div>
+
+<div id="view-publisher">
+<header class="pubtop sec paper" id="publisher" style="border-bottom:0">
   <div class="wrap">
-    <div class="head rv">
-      <p class="kick">10 · <span lang="it">Arte e audio</span><span lang="en">Art and audio</span></p>
-      <h2 class="sign"><span lang="it">Il locale caldo contro la notte muta</span><span lang="en">The warm diner against the silent night</span></h2>
-    </div>
-    <div class="three">
-      <div class="rv" style="--i:0"><h3><span lang="it">Luoghi</span><span lang="en">Places</span></h3><p><span lang="it">Il locale: ambra della piastra, unto, neon che ronza. Il vicolo: giallo al sodio e blu freddo, sempre un po' troppo vuoto. Il seminterrato: luce fredda, ganci e cemento, l'unico posto dove Joe si calma.</span><span lang="en">The diner: grill amber, grease, humming neon. The alley: sodium yellow and cold blue, always a little too empty. The basement: cold light, hooks and concrete, the only place where Joe calms down.</span></p></div>
-      <div class="rv" style="--i:1"><h3><span lang="it">Riferimenti</span><span lang="en">References</span></h3><p><span lang="it"><i>Nighthawks</i> di Hopper, la Baltimora di <i>The Wire</i>, il diner di <i>Twin Peaks</i>, la fotografia di <i>Se7en</i>, televisori e videocassette anni '90, gli spazi liminali.</span><span lang="en">Hopper's <i>Nighthawks</i>, the Baltimore of <i>The Wire</i>, the <i>Twin Peaks</i> diner, the photography of <i>Se7en</i>, 1990s TVs and tapes, liminal spaces.</span></p></div>
-      <div class="rv" style="--i:2"><h3>Audio</h3><p><span lang="it">Già nel prototipo: melodia pulita e distorta a tempo, scambio senza stacco da Fractured, brusio del locale, vento, passi sincronizzati con l'animazione, audio ovattato da Fractured, e il rumore come meccanica: correre e trascinare si sentono. Da fare: la radio delle pattuglie e il sound design definitivo.</span><span lang="en">Already in the prototype: clean and distorted melody in sync, a seamless swap from Fractured, diner chatter, wind, footsteps synced to animation, muffled audio from Fractured, and noise as a mechanic: running and dragging can be heard. To do: patrol radios and the final sound design.</span></p></div>
+    <a class="back" href="#top"><span lang="it">← Torna al gioco</span><span lang="en">← Back to the game</span></a>
+    <p class="kick"><span lang="it">Per i publisher</span><span lang="en">For publishers</span></p>
+    <p class="lead"><span lang="it">Perché siamo fermi, cosa chiediamo, come lo spendiamo e in che ordine arriva il gioco. Prima di leggere puoi partecipare al playtest. Se ti piace, vogliamo sentirti.</span><span lang="en">Why we are stuck, what we ask for, how we spend it and the order the game comes together. You can join the playtest before reading. If you like what you see, we want to hear from you.</span></p>
+    <div class="cta">
+      <a class="btn steam" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Partecipa al playtest su Steam</span><span lang="en">Join the playtest on Steam</span></a>
+      <a class="btn steam wish" style="color:var(--ink);border-color:var(--ink);background:none" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Aggiungi alla wishlist</span><span lang="en">Add to wishlist</span></a>
+      <a class="btn mail" href="mailto:uroborostudio.indie.games@gmail.com?subject=The%20Butcher%20-%20Publisher"><span lang="it">Contattaci</span><span lang="en">Contact us</span></a>
     </div>
   </div>
-</section>
+</header>
 
-<!-- STATUS -->
-<section class="sec" id="stato">
+<!-- BLOCKER -->
+<section class="sec" id="ostacolo">
   <div class="wrap">
     <div class="head rv">
-      <p class="kick">11 · <span lang="it">Stato del prototipo</span><span lang="en">Prototype status</span></p>
+      <p class="kick">10 · <span lang="it">Stato del prototipo e ostacolo</span><span lang="en">Prototype status and obstacle</span></p>
       <h2 class="sign"><span lang="it">Tutti i sistemi girano già. Ora gli diamo una faccia e una voce.</span><span lang="en">Every system already runs. Now we give it a face and a voice.</span></h2>
       <p class="lead"><span lang="it">Eseguibili per Windows e Linux pronti per Steam, Steam Deck compreso. Unreal Engine 5.8, logica in Blueprint, tarato per 6 GB di memoria video, in italiano e inglese secondo la lingua del sistema. Tutte le catture in questa pagina vengono dal prototipo attuale.</span><span lang="en">Windows and Linux executables ready for Steam, Steam Deck included. Unreal Engine 5.8, Blueprint logic, tuned for 6 GB of video memory, in Italian and English following the system language. Every capture on this page comes from the current prototype.</span></p>
+      <p class="lead rv" style="margin-top:18px"><span lang="it">L'ostacolo è il tempo: sviluppiamo <b>The Butcher</b> la sera e nei fine settimana, in sessioni brevi, accanto a lavoro e università. Un finanziamento che copra gli stipendi ci darebbe una produzione continua su contenuti, rifinitura e playtest, per trasformare un prototipo già solido in un gioco completo.</span><span lang="en">The obstacle is time: we develop <b>The Butcher</b> in the evenings and at weekends, in short sessions, alongside jobs and university. Funding that covers our salaries would give us steady production on content, polish and playtesting, turning an already solid prototype into a complete game.</span></p>
     </div>
     <div class="twolist">
       <div class="ok rv"><h3><span lang="it">Nel prototipo</span><span lang="en">In the prototype</span></h3><ul>
@@ -862,9 +864,11 @@ footer a:hover { color: var(--mustard); }
       <div class="todo rv" style="--i:1"><h3><span lang="it">Da costruire</span><span lang="en">To build</span></h3><ul>
         <li><span lang="it">Personaggi, animazioni e ambienti definitivi</span><span lang="en">Final characters, animations and environments</span></li>
         <li><span lang="it">Sound design definitivo, radio delle pattuglie</span><span lang="en">Final sound design, patrol radios</span></li>
+        <li><span lang="it">Sistema di allucinazioni che applica una fisica non euclidea al mondo circostante</span><span lang="en">Hallucination system applying non-Euclidean physics to the surrounding world</span></li>
         <li><span lang="it">Più dialoghi, più luoghi di caccia</span><span lang="en">More dialogue, more hunting grounds</span></li>
         <li><span lang="it">Bilanciamento: oggi tutti i valori sono provvisori</span><span lang="en">Balancing: every value is still provisional</span></li>
         <li><span lang="it">Altre lingue, prove su Steam Deck</span><span lang="en">More languages, Steam Deck testing</span></li>
+        <li><span lang="it">Cambiamenti in base al feedback del pubblico, fondamentale per dare forma al gioco secondo le sue richieste</span><span lang="en">Changes based on audience feedback, essential to shape the game around what players ask for</span></li>
         <li><span lang="it">Console, dopo il lancio</span><span lang="en">Consoles, after launch</span></li>
       </ul></div>
     </div>
@@ -875,55 +879,14 @@ footer a:hover { color: var(--mustard); }
 <section class="sec paper" id="mercato">
   <div class="wrap">
     <div class="head rv">
-      <p class="kick">12 · <span lang="it">Pubblico e business</span><span lang="en">Audience and business</span></p>
+      <p class="kick">11 · <span lang="it">Pubblico e business</span><span lang="en">Audience and business</span></p>
       <h2 class="sign"><span lang="it">Per chi gioca e per chi guarda</span><span lang="en">For those who play and those who watch</span></h2>
       <p class="lead"><span lang="it">Premium per PC, per chi ama l'horror “da lavoro” e per chi lo guarda su YouTube e Twitch. Adulti 18-35, appassionati di true crime.</span><span lang="en">A premium PC game for fans of “job” horror and the people who watch it on YouTube and Twitch. Adults 18-35, true-crime fans.</span></p>
     </div>
     <div class="three">
-      <div class="rv" style="--i:0"><h3><span lang="it">Modello</span><span lang="en">Model</span></h3><p><span lang="it">Premium, 14,99-19,99 USD indicativi, nessuna microtransazione. Demo gratuita per Steam Next Fest.</span><span lang="en">Premium, roughly 14.99-19.99 USD, no microtransactions. Free demo for Steam Next Fest.</span></p></div>
+      <div class="rv" style="--i:0"><h3><span lang="it">Modello</span><span lang="en">Model</span></h3><p><span lang="it">Premium, 5,99 USD indicativi, nessuna microtransazione. Demo gratuita per Steam Next Fest.</span><span lang="en">Premium, roughly 14.99-19.99 USD, no microtransactions. Free demo for Steam Next Fest.</span></p></div>
       <div class="rv" style="--i:1"><h3><span lang="it">Piattaforme</span><span lang="en">Platforms</span></h3><p><span lang="it">PC su Steam al lancio: Windows e Linux già esportati e pronti per Steam, Steam Deck come obiettivo. Console dopo, col porting del publisher.</span><span lang="en">PC on Steam at launch: Windows and Linux builds already exist and are ready for Steam, Steam Deck as a target. Consoles later, ported by the publisher.</span></p></div>
       <div class="rv" style="--i:2"><h3><span lang="it">Perché gli streamer</span><span lang="en">Why streamers</span></h3><p><span lang="it">Ogni notte produce una clip: il cliente simpatico che finisce sul tavolo, il rallentatore dell'uccisione, la faccia che si crepa al bancone, il poliziotto che ordina e non paga.</span><span lang="en">Every night produces a clip: the likeable customer who ends up on the table, the slow-motion kill, the face cracking at the counter, the cop who orders and never pays.</span></p></div>
-    </div>
-  </div>
-</section>
-</div>
-
-<div id="view-publisher">
-<header class="pubtop sec paper" id="publisher" style="border-bottom:0">
-  <div class="wrap">
-    <a class="back" href="#top"><span lang="it">← Torna al gioco</span><span lang="en">← Back to the game</span></a>
-    <p class="kick"><span lang="it">Per i publisher</span><span lang="en">For publishers</span></p>
-    <p class="lead"><span lang="it">Perché siamo fermi, cosa chiediamo, come lo spendiamo e in che ordine arriva il gioco. Prima di leggere puoi provare la demo. Se ti piace, vogliamo sentirti.</span><span lang="en">Why we are stuck, what we ask for, how we spend it and the order the game comes together. You can try the demo before reading. If you like what you see, we want to hear from you.</span></p>
-    <div class="cta">
-      <a class="btn steam" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Prova la demo su Steam</span><span lang="en">Play the demo on Steam</span></a>
-      <a class="btn steam wish" style="color:var(--ink);border-color:var(--ink);background:none" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Aggiungi alla wishlist</span><span lang="en">Add to wishlist</span></a>
-      <a class="btn mail" href="mailto:uroborostudio.indie.games@gmail.com?subject=The%20Butcher%20-%20Publisher"><span lang="it">Contattaci</span><span lang="en">Contact us</span></a>
-    </div>
-  </div>
-</header>
-
-<!-- BLOCKER -->
-<section class="sec" id="ostacolo">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="kick">13 · <span lang="it">Dove siamo bloccati</span><span lang="en">Where we are stuck</span></p>
-      <h2 class="sign"><span lang="it">Ci manca il tempo</span><span lang="en">We are short on time</span></h2>
-    </div>
-    <div class="cols">
-      <div class="rv">
-        <p class="lead"><span lang="it">Il principale ostacolo è il tempo. Attualmente sviluppiamo <b>The Butcher</b> parallelamente ai nostri impegni lavorativi e universitari (siamo tutti poco più che ventenni), riuscendo a dedicarci al progetto soltanto durante le serate e i fine settimana, spesso in brevi sessioni di lavoro anziché con una continuità effettiva.</span><span lang="en">The main obstacle is time. We are developing <b>The Butcher</b> alongside our jobs and university studies (we are all in our early twenties), and we can only work on it in the evenings and at weekends, often in short sessions rather than with real continuity.</span></p>
-        <p class="lead" style="margin-top:18px"><span lang="it">Ciò che ci manca è la possibilità di lavorare al gioco a tempo pieno, senza continue interruzioni. Un finanziamento che ci permetta di coprire i nostri stipendi ci consentirebbe di passare da uno sviluppo frammentato a una produzione costante e organizzata, concentrandoci sui contenuti, sulla rifinitura del gioco e sulle sessioni di playtesting, senza dover continuamente riprendere il filo del lavoro interrotto.</span><span lang="en">What we lack is the chance to work on the game full time, without constant interruptions. Funding that covers our salaries would let us move from fragmented development to steady, organised production, focusing on content, polish and playtesting sessions, without having to keep picking up the thread of interrupted work.</span></p>
-        <p class="lead" style="margin-top:18px"><span lang="it">È proprio questa continuità che ci permetterebbe di trasformare un prototipo già solido in un gioco completo e rifinito.</span><span lang="en">That continuity is exactly what would let us turn an already solid prototype into a complete, polished game.</span></p>
-      </div>
-      <div class="rv" style="--i:1">
-        <p class="kick"><span lang="it">Rispetto alla versione completa ci mancano</span><span lang="en">Compared with the full game we still lack</span></p>
-        <ol class="num">
-          <li><span><span lang="it">Le grafiche finali.</span><span lang="en">Final art.</span></span></li>
-          <li><span><span lang="it">Una storia più approfondita e personaggi ad hoc.</span><span lang="en">A deeper story and purpose-made characters.</span></span></li>
-          <li><span><span lang="it">Una cinematica.</span><span lang="en">A cinematic.</span></span></li>
-          <li><span><span lang="it">Più dettagli nel mondo di gioco.</span><span lang="en">More detail in the game world.</span></span></li>
-        </ol>
-      </div>
     </div>
   </div>
 </section>
@@ -934,7 +897,7 @@ footer a:hover { color: var(--mustard); }
     <div class="ask">
       <p class="amount rv">€260K<small><span lang="it">20 mesi · fondi e supporto</span><span lang="en">20 months · funding and support</span></small></p>
       <div class="stack rv" style="--i:1">
-        <p class="kick">14 · <span lang="it">La richiesta</span><span lang="en">The ask</span></p>
+        <p class="kick">12 · <span lang="it">La richiesta</span><span lang="en">The ask</span></p>
         <ol class="num">
           <li><span><span lang="it">Fondi per portare avanti lo sviluppo, pagati a milestone.</span><span lang="en">Funding to carry development forward, paid per milestone.</span></span></li>
           <li><span><span lang="it">Supporto nello sviluppo.</span><span lang="en">Support in development.</span></span></li>
@@ -950,7 +913,7 @@ footer a:hover { color: var(--mustard); }
 <section class="sec" id="roadmap">
   <div class="wrap">
     <div class="head rv">
-      <p class="kick">15 · <span lang="it">Roadmap, budget</span><span lang="en">Roadmap, budget</span></p>
+      <p class="kick">13 · <span lang="it">Roadmap, budget</span><span lang="en">Roadmap, budget</span></p>
       <h2 class="sign"><span lang="it">Prima il pubblico, poi il gioco finito</span><span lang="en">Audience first, then the finished game</span></h2>
       <p class="lead"><span lang="it">Oggi, senza publisher, usciamo su Steam con un playtest e costruiamo la community. Raggiunta una soglia di wishlist e di pubblico attivo, con un publisher, chiudiamo la versione finale: venti mesi dalla firma al lancio, ogni consegna sblocca la rata successiva. Poi si decide insieme il seguito.</span><span lang="en">Today, without a publisher, we go out on Steam with a playtest and build the community. Once we reach a threshold of wishlists and active players, with a publisher, we finish the full game: twenty months from signing to launch, each delivery unlocks the next payment. Then we decide the next steps together.</span></p>
       <p class="dim rv" style="margin-top:14px"><span lang="it">Su <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a> c'è il primo prototipo, presentato in alcune game jam. Il playtest su Steam è la versione più completa.</span><span lang="en">On <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a> there is the first prototype, shown at a few game jams. The Steam playtest is the most complete version.</span></p>
@@ -986,7 +949,7 @@ footer a:hover { color: var(--mustard); }
   <div class="wrap">
     <p class="kick rv">16 · <span lang="it">Contatti</span><span lang="en">Contact</span></p>
     <h2 class="sign rv"><span lang="it">Se sei un publisher, scrivici</span><span lang="en">If you are a publisher, write to us</span></h2>
-    <p class="lead rv"><span lang="it">Siamo alla ricerca di un publisher e vogliamo che ci contatti. Provata la demo, scrivici: ti rispondiamo noi, direttamente.</span><span lang="en">We are looking for a publisher and we want you to get in touch. Once you have tried the demo, write to us: we answer directly.</span></p>
+    <p class="lead rv"><span lang="it">Siamo alla ricerca di un publisher e vogliamo che ci contatti. Dopo aver provato il playtest, scrivici: ti rispondiamo noi, direttamente.</span><span lang="en">We are looking for a publisher and we want you to get in touch. Once you have tried the playtest, write to us: we answer directly.</span></p>
     <a class="btn mail rv" href="mailto:uroborostudio.indie.games@gmail.com?subject=The%20Butcher%20-%20Publisher"><span lang="it">Scrivici una email</span><span lang="en">Send us an email</span></a>
     <p class="addr rv">uroborostudio.indie.games@gmail.com</p>
   </div>
@@ -1054,7 +1017,7 @@ footer a:hover { color: var(--mustard); }
   });
 
   /* two screens: game / publisher ask, driven by the hash */
-  var PUB = { publisher: 1, ostacolo: 1, richiesta: 1, roadmap: 1, contatti: 1 };
+  var PUB = { publisher: 1, ostacolo: 1, mercato: 1, richiesta: 1, roadmap: 1, contatti: 1 };
   function route(first) {
     var h = (location.hash || "").slice(1);
     var view = PUB[h] ? "publisher" : "game";

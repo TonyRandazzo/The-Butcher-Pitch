@@ -118,13 +118,21 @@ html.js:not([data-view="publisher"]) .only-pub { display: none; }
 .pubtop .lead { max-width: 60ch; }
 
 /* hero */
-.hero { position: relative; min-height: min(92vh, 860px); display: grid; align-items: end; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero { position: relative; min-height: calc(100vh - 55px); min-height: calc(100svh - 55px); display: grid; align-items: start; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); }
 .hero .bg { position: absolute; inset: 0; z-index: -2; }
-.hero .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; filter: saturate(.85) contrast(1.05); }
+.hero .bg img, .hero .bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.hero .bg img { filter: saturate(.85) contrast(1.05); }
+/* background reel: the incoming clip melts in (blur + zoom settle) over the outgoing one */
+.hero .bg video { --fx: saturate(.85) contrast(1.05); opacity: 0; filter: blur(16px) var(--fx); transform: scale(1.07); }
+.hero .bg video.on { z-index: 2; opacity: 1; filter: blur(0) var(--fx); transform: none;
+  transition: opacity 1.8s ease-in-out, filter 1.8s ease-in-out, transform 2.6s cubic-bezier(.2,.7,.2,1); }
+.hero .bg video.prev { z-index: 1; opacity: 1; filter: blur(7px) var(--fx); transform: scale(.985);
+  transition: filter 1.8s ease-in-out, transform 1.8s ease-in-out; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(13,11,10,.92) 0%, rgba(13,11,10,.55) 22%, rgba(13,11,10,.2) 42%, rgba(13,11,10,.92) 82%, var(--night) 100%),
-              linear-gradient(90deg, rgba(13,11,10,.85) 0%, rgba(13,11,10,.2) 60%); }
-.hero .wrap { width: 100%; padding-block: 120px 56px; display: grid; gap: 22px; }
+  background: linear-gradient(180deg, rgba(13,11,10,.82) 0%, rgba(13,11,10,.42) 28%, rgba(13,11,10,.55) 62%, rgba(13,11,10,.94) 92%, var(--night) 100%),
+              linear-gradient(270deg, rgba(13,11,10,.82) 0%, rgba(13,11,10,.45) 45%, rgba(13,11,10,.15) 75%); }
+.hero .wrap { width: 100%; align-self: stretch; padding-block: clamp(14px, 3.2vh, 40px) clamp(24px, 4vh, 48px); }
+.hero .logline, .hero .tagline, .hero .proto { text-shadow: 0 1px 10px rgba(0,0,0,.85); }
 .clock { font-family: var(--f-crt); font-size: clamp(1.2rem, 2.2vw, 1.55rem); color: var(--mustard); letter-spacing: .08em; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .clock .st { padding: 0 8px; border: 1px solid currentColor; }
 .clock .st.closed { color: var(--ketchup); }
@@ -133,8 +141,50 @@ html.js:not([data-view="publisher"]) .only-pub { display: none; }
 .neon { display: block; color: var(--mustard); }
 .tagline { font-family: var(--f-sign); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: var(--bone); }
 .logline { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 54ch; }
-.facts { font-family: var(--f-tape); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); display: flex; flex-wrap: wrap; gap: 6px 0; }
-.facts > span + span::before { content: "/"; color: var(--ketchup); margin: 0 10px; }
+/* hero layout: copy pushed to the right edge, the red menu panel on the left, the video in between */
+.hero .wrap { max-width: none; margin: 0; display: flex; justify-content: flex-end; align-items: flex-start;
+  padding: clamp(14px, 3vh, 36px) clamp(20px, 4vw, 72px) clamp(18px, 3vh, 36px) var(--gut); }
+.hero .copy { position: relative; z-index: 1; width: min(560px, 100%); display: grid; gap: clamp(26px, 4.2vh, 44px); justify-items: end; text-align: right; }
+.hero .copy .cta { justify-content: flex-end; }
+.hero .copy .logline { max-width: none; }
+/* body copy justified, last line flush right with the title */
+.hero .copy .tagline, .hero .copy .proto, .hero .copy .logline { justify-self: stretch; text-align: justify; text-align-last: right; hyphens: auto; }
+.hero .copy .proto { margin-top: calc(-.4 * clamp(26px, 4.2vh, 44px)); }
+
+/* the panel: slanted mustard bands, one per label, laid out by JS (see "hero panel" in the script) */
+@property --e { syntax: "<length>"; inherits: true; initial-value: 0px; }
+html:not(.js) .cascade { display: none; }
+.cascade { position: absolute; left: 0; top: 0; bottom: 0; width: 40vw; z-index: 0; pointer-events: none; }
+.cascade ul { list-style: none; margin: 0; padding: 0; }
+.cascade li { --e: 0px; --c: color-mix(in srgb, #b8861c calc(100% - var(--i) * 5%), #7a5810); --lc: var(--bone); --rc: var(--c);
+  --lp: calc((var(--x4) - var(--e)) * var(--sn)); --rp: calc((var(--x3) + var(--e)) * var(--sn));
+  position: absolute; inset: 0; pointer-events: auto; cursor: default;
+  clip-path: polygon(calc(var(--x1) - var(--e)) 0, calc(var(--x2) + var(--e)) 0, calc(var(--x3) + var(--e)) 100%, calc(var(--x4) - var(--e)) 100%);
+  background: linear-gradient(var(--th), var(--lc) 0 calc(var(--lp) + 1px), var(--c) 0 calc(var(--rp) - 1px), var(--rc) 0);
+  transition: --e .45s var(--ease); }
+.cascade li:last-child { --lc: var(--c); }
+.cascade .lab { position: absolute; left: var(--cx); top: var(--cy); font-size: var(--fs, 32px);
+  transform-origin: 100% 50%; transform: translate(-100%, -50%) rotate(var(--th)); white-space: nowrap; line-height: 1;
+  font-family: var(--f-sign); font-stretch: 62%; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; color: var(--night);
+  transition: transform .45s var(--ease), color .2s, opacity .25s; }
+.cascade .tag { position: absolute; left: 50%; top: 100%; transform: translate(-50%, .3em);
+  font-family: var(--f-tape); font-stretch: normal; font-weight: 600; font-size: max(10px, .26em); letter-spacing: .16em;
+  padding: .35em .7em; background: var(--night); color: var(--mustard); opacity: 0; transition: opacity .25s; }
+.cascade li:hover { --e: 10px; --c: var(--mustard); --rc: var(--bone); z-index: 2; }
+.cascade li:hover .lab { color: var(--ketchup); transform: translate(-100%, -50%) rotate(var(--th)) scale(1.06); }
+.cascade li:hover .tag { opacity: 1; }
+.cascade:hover li:not(:hover) .lab { opacity: .55; }
+/* entrance: each band rises on its own, left to right, every time the hero comes into view */
+.js .cascade:not(.go) li { visibility: hidden; }
+.cascade.go li { animation: band-in .85s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc((7 - var(--i)) * 90ms); }
+.cascade.go .lab { animation: lab-in .5s ease-out backwards; animation-delay: calc((7 - var(--i)) * 90ms + .5s); }
+@keyframes band-in { from { transform: translateY(100%); } }
+@keyframes lab-in { from { opacity: 0; } }
+
+@media (max-width: 900px) {
+  .hero .copy { width: 100%; }
+  .cascade { position: relative; grid-row: 2; width: 100%; height: 240px; }
+}
 
 
 /* sections */
@@ -459,17 +509,36 @@ footer a:hover { color: var(--mustard); }
 
 <div id="view-game">
 <header class="hero" id="top">
-  <div class="bg"><img src="img/shop-wide.jpg" data-it="Il locale di Joe alle 20:02 del primo giorno: un cliente attraversa la sala verso il bancone" data-en="Joe's diner at 8:02 p.m. on day one: a customer crosses the room to the counter" alt=""></div>
+  <div class="bg">
+    <img src="img/shop-wide.jpg" data-it="Il locale di Joe alle 20:02 del primo giorno: un cliente attraversa la sala verso il bancone" data-en="Joe's diner at 8:02 p.m. on day one: a customer crosses the room to the counter" alt="">
+    <video src="videos/web/cooking.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <video src="videos/web/killing.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <video src="videos/web/monster.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <video src="videos/web/screencast.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+  </div>
   <div class="wrap">
-    <h1 class="sign"><span class="l1">The </span><span class="neon" aria-label="Butcher"><span>B</span><span>U</span><span class="f1">T</span><span>C</span><span>H</span><span class="f2">E</span><span>R</span></span></h1>
-    <p class="tagline"><span lang="it">Per quanti giorni pensi di riuscire a mantenere la sanità?</span><span lang="en">How many days do you think you can keep your sanity?</span></p>
-    <div class="cta">
-      <a class="btn steam" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Partecipa al playtest su Steam</span><span lang="en">Join the playtest on Steam</span></a>
-      <a class="btn steam wish" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Aggiungi alla wishlist</span><span lang="en">Add to wishlist</span></a>
+    <div class="copy">
+      <h1 class="sign"><span class="l1">The </span><span class="neon" aria-label="Butcher"><span>B</span><span>U</span><span class="f1">T</span><span>C</span><span>H</span><span class="f2">E</span><span>R</span></span></h1>
+      <p class="tagline"><span lang="it">Per quanti giorni pensi di riuscire a mantenere la sanità?</span><span lang="en">How many days do you think you can keep your sanity?</span></p>
+      <div class="cta">
+        <a class="btn steam" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Partecipa al playtest su Steam</span><span lang="en">Join the playtest on Steam</span></a>
+        <a class="btn steam wish" href="STEAM_URL_QUI" target="_blank" rel="noopener"><span lang="it">Aggiungi alla wishlist</span><span lang="en">Add to wishlist</span></a>
+      </div>
+      <p class="proto"><span lang="it">Il playtest su Steam è la versione più completa. Il primo prototipo, presentato ai game jam, è su <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span><span lang="en">The Steam playtest is the most complete version. The first prototype, shown at game jams, is on <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span></p>
+      <p class="logline"><span lang="it">Joe gestisce una paninoteca notturna sudicia e chiacchiera con chiunque entri. Chi gli manca di rispetto finisce nei burger del giorno dopo. Un horror psicologico roguelike in prima persona: non sei la vittima, sei lo psicopatico, un uomo solo che uccide per restare lucido e a ogni notte perde un altro pezzo della sua umanità. Man mano che la sanità cala arrivano le allucinazioni visive: quando ti volti, lo spazio intorno a te è cambiato, e il giocatore perde l'orientamento. Non esiste un ultimo giorno: la partita finisce quando ti prendono, e conta solo fin dove sei arrivato.</span><span lang="en">Joe runs a filthy late-night burger joint and chats with everyone who walks in. The ones who slight him end up in tomorrow's patties. A first-person psychological horror roguelike: you are not the victim, you are the psychopath, a lonely man who kills to stay sane and loses another piece of his humanity every night. As sanity drops, visual hallucinations set in: when you turn around, the space around you has changed, and the player loses their bearings. There is no last day: the run ends when they catch you, and all that counts is how far you got.</span></p>
     </div>
-    <p class="proto"><span lang="it">Il playtest su Steam è la versione più completa. Il primo prototipo, presentato ai game jam, è su <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span><span lang="en">The Steam playtest is the most complete version. The first prototype, shown at game jams, is on <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span></p>
-    <p class="logline"><span lang="it">Joe gestisce una paninoteca notturna sudicia e chiacchiera con chiunque entri. Chi gli manca di rispetto finisce nei burger del giorno dopo. Un horror psicologico roguelike in prima persona: non sei la vittima, sei lo psicopatico, un uomo solo che uccide per restare lucido e a ogni notte perde un altro pezzo della sua umanità. Man mano che la sanità cala arrivano le allucinazioni visive: quando ti volti, lo spazio intorno a te è cambiato, e il giocatore perde l'orientamento. Non esiste un ultimo giorno: la partita finisce quando ti prendono, e conta solo fin dove sei arrivato.</span><span lang="en">Joe runs a filthy late-night burger joint and chats with everyone who walks in. The ones who slight him end up in tomorrow's patties. A first-person psychological horror roguelike: you are not the victim, you are the psychopath, a lonely man who kills to stay sane and loses another piece of his humanity every night. As sanity drops, visual hallucinations set in: when you turn around, the space around you has changed, and the player loses their bearings. There is no last day: the run ends when they catch you, and all that counts is how far you got.</span></p>
-    <p class="facts"><span><span lang="it">Horror psicologico</span><span lang="en">Psychological horror</span></span><span>Roguelike</span><span>Splatter · stealth</span><span><span lang="it">Gestionale</span><span lang="en">Management</span></span><span><span lang="it">Prima persona</span><span lang="en">First person</span></span><span>PC · Steam Deck</span><span>Unreal Engine 5</span><span>PEGI 16</span></p>
+  </div>
+  <div class="cascade">
+    <ul aria-label="Scheda del gioco / Game sheet">
+      <li style="--i:0"><span class="lab"><span class="tag"><span lang="it">Genere</span><span lang="en">Genre</span></span><span><span lang="it">Horror psicologico</span><span lang="en">Psychological horror</span></span></span></li>
+      <li style="--i:1"><span class="lab"><span class="tag"><span lang="it">Struttura</span><span lang="en">Structure</span></span><span>Roguelike</span></span></li>
+      <li style="--i:2"><span class="lab"><span class="tag">Gameplay</span><span>Splatter · stealth</span></span></li>
+      <li style="--i:3"><span class="lab"><span class="tag"><span lang="it">Sistemi</span><span lang="en">Systems</span></span><span><span lang="it">Gestionale</span><span lang="en">Management</span></span></span></li>
+      <li style="--i:4"><span class="lab"><span class="tag"><span lang="it">Visuale</span><span lang="en">Camera</span></span><span><span lang="it">Prima persona</span><span lang="en">First person</span></span></span></li>
+      <li style="--i:5"><span class="lab"><span class="tag"><span lang="it">Piattaforme</span><span lang="en">Platforms</span></span><span>PC · Steam Deck</span></span></li>
+      <li style="--i:6"><span class="lab"><span class="tag"><span lang="it">Motore</span><span lang="en">Engine</span></span><span>Unreal Engine 5</span></span></li>
+      <li style="--i:7"><span class="lab"><span class="tag"><span lang="it">Classificazione</span><span lang="en">Rating</span></span><span>PEGI 16</span></span></li>
+    </ul>
   </div>
 </header>
 
@@ -1079,6 +1148,104 @@ footer a:hover { color: var(--mustard); }
     if (p < 20 && hcT >= 20) hcDay++;
     heroClock();
   }, 1000);
+
+  /* hero panel: fit the copy to the screen, then lay out the red bands and their labels */
+  (function () {
+    var hero = document.getElementById("top"), copy = hero && hero.querySelector(".copy"),
+        casc = hero && hero.querySelector(".cascade"), nav = document.querySelector(".nav");
+    if (!copy || !casc) return;
+    var bands = Array.prototype.slice.call(casc.querySelectorAll("li")), N = bands.length,
+        TOP = 0.27, BAND = 0.11;   /* top edge and band width, as fractions of the panel width */
+    function px(v) { return Math.round(v * 10) / 10 + "px"; }
+    function layout() {
+      var desk = window.innerWidth > 900, wrap = hero.querySelector(".wrap"), cs = getComputedStyle(wrap);
+      /* 1. the whole hero fits the first screen: shrink the copy only if it has to */
+      var avail = window.innerHeight - (nav ? nav.offsetHeight : 0);
+      if (desk) {
+        hero.style.minHeight = avail + "px";
+        copy.style.zoom = 1;
+        var room = avail - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        copy.style.zoom = Math.max(0.55, Math.min(1, room / copy.offsetHeight));
+      } else { hero.style.minHeight = ""; copy.style.zoom = ""; }
+      /* 2. the panel stops before the copy and leaves room for the video */
+      var W, H = desk ? hero.clientHeight : casc.clientHeight;
+      if (desk) {
+        var left = copy.getBoundingClientRect().left - hero.getBoundingClientRect().left;
+        W = Math.max(220, Math.min(left - 48, window.innerWidth * 0.42));
+        casc.style.width = W + "px";
+      } else { casc.style.width = ""; W = casc.clientWidth; }
+      var X0 = TOP * W, s = BAND * W, run = W - X0, th = Math.atan2(H, run), sn = Math.sin(th), co = Math.cos(th);
+      casc.style.setProperty("--th", (th * 180 / Math.PI).toFixed(3) + "deg");
+      casc.style.setProperty("--sn", sn.toFixed(5));
+      var thick = s * sn, fs0 = Math.min(thick * 0.42, 76),
+          /* every label ends on one line across the bands, perpendicular to them (u = distance along the band direction);
+             it is set by the shortest band, bottom-left, so all labels fit */
+          U = (W - (N - 0.5) * s) * co + H * sn - (fs0 * 0.6 / Math.tan(th) + 18);
+      bands.forEach(function (li, i) {
+        var last = i === N - 1;
+        li.style.setProperty("--x1", px(X0 - (i + 1) * s));
+        li.style.setProperty("--x2", px(X0 - i * s));
+        li.style.setProperty("--x3", px(W - i * s));
+        li.style.setProperty("--x4", px(last ? 0 : W - (i + 1) * s));
+        /* 3. the label runs along the band's centre line and its last letter lands on the line U; shrunk only if it would be cut */
+        var lab = li.querySelector(".lab"), name = lab.lastElementChild, fs = fs0;
+        lab.style.setProperty("--fs", px(fs));
+        var w = name.offsetWidth;
+        var y0 = Math.max(0, ((i + 0.5) * s - X0) * H / run), x0 = X0 - (i + 0.5) * s + y0 * run / H,
+            end = U - (x0 * co + y0 * sn),   /* distance from where the band enters the screen to the end line */
+            padIn = (y0 > 0 ? 0.5 * s / co * 0.8 : fs * 0.6 / Math.tan(th)) + 10,
+            room = (end - padIn) / 1.06;
+        if (w > room) { fs *= Math.max(room, 10) / w; lab.style.setProperty("--fs", px(fs)); }
+        lab.style.setProperty("--cx", px(x0 + end * co));
+        lab.style.setProperty("--cy", px(y0 + end * sn));
+      });
+    }
+    layout();
+    window.addEventListener("resize", layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    /* replay the staircase entrance every time the hero comes back into view */
+    if (reduce || !("IntersectionObserver" in window)) { casc.classList.add("go"); return; }
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { if (!casc.classList.contains("go")) { layout(); void casc.offsetWidth; casc.classList.add("go"); } }
+      else casc.classList.remove("go");
+    }, { threshold: 0.25 }).observe(hero);
+  })();
+
+  /* hero background reel: clips play in sequence, each melts into the next */
+  (function () {
+    var vids = Array.prototype.slice.call(document.querySelectorAll(".hero .bg video"));
+    if (!vids.length || reduce) return;
+    var FADE = 1.8, cur = -1, busy = false, visible = true, started = false;
+    function show(i) {
+      var next = vids[i], old = cur >= 0 ? vids[cur] : null;
+      busy = true; cur = i;
+      next.currentTime = 0;
+      var go = function () {
+        if (old && old !== next) { old.classList.remove("on"); old.classList.add("prev"); }
+        next.classList.remove("prev"); next.classList.add("on");
+        setTimeout(function () {
+          if (old && old !== next) { old.classList.remove("prev"); old.pause(); }
+          busy = false;
+        }, FADE * 1000 + 100);
+      };
+      var pr = next.play();
+      if (pr && pr.then) pr.then(go, function () { busy = false; }); else go();
+    }
+    function advance() { if (!busy) show((cur + 1) % vids.length); }
+    vids.forEach(function (v, i) {
+      v.addEventListener("timeupdate", function () {
+        if (i === cur && !busy && v.duration && v.duration - v.currentTime < FADE + .2) advance();
+      });
+      v.addEventListener("ended", function () { if (i === cur) { busy = false; advance(); } });
+    });
+    function start() { if (started) return; started = true; show(0); }
+    if (vids[0].readyState >= 3) start(); else vids[0].addEventListener("canplay", start, { once: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
+      visible = e[0].isIntersecting;
+      if (cur < 0) return;
+      if (visible) vids[cur].play().catch(function () {}); else vids[cur].pause();
+    }).observe(document.getElementById("top"));
+  })();
 
   /* day dial */
   var svg = document.getElementById("dial");

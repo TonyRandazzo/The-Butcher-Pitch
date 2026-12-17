@@ -181,9 +181,17 @@ html:not(.js) .cascade { display: none; }
 @keyframes band-in { from { transform: translateY(100%); } }
 @keyframes lab-in { from { opacity: 0; } }
 
+.facts { display: none; font-family: var(--f-tape); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); flex-wrap: wrap; gap: 6px 0; }
+.facts > span + span::before { content: "/"; color: var(--ketchup); margin: 0 10px; }
+/* small screens: no staircase, the plain list of facts as before */
 @media (max-width: 900px) {
-  .hero .copy { width: 100%; }
-  .cascade { position: relative; grid-row: 2; width: 100%; height: 240px; }
+  .cascade { display: none; }
+  .hero .wrap { justify-content: stretch; }
+  .hero .copy { width: 100%; justify-items: start; text-align: left; gap: 20px; }
+  .hero .copy .cta { justify-content: flex-start; }
+  .hero .copy .tagline, .hero .copy .proto, .hero .copy .logline { text-align: left; text-align-last: auto; hyphens: none; }
+  .hero .copy .proto { margin-top: -8px; }
+  .hero .copy .facts { display: flex; }
 }
 
 
@@ -530,6 +538,7 @@ footer a.soc:hover, footer a.soc:focus-visible { color: var(--night); background
       </div>
       <p class="proto"><span lang="it">Il playtest su Steam è la versione più completa. Il primo prototipo, presentato ai game jam, è su <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span><span lang="en">The Steam playtest is the most complete version. The first prototype, shown at game jams, is on <a href="https://uroborostudiogames.itch.io/the-butcher" target="_blank" rel="noopener">itch.io</a>.</span></p>
       <p class="logline"><span lang="it">Joe gestisce una paninoteca notturna sudicia e chiacchiera con chiunque entri. Chi gli manca di rispetto finisce nei burger del giorno dopo. Un horror psicologico roguelike in prima persona: non sei la vittima, sei lo psicopatico, un uomo solo che uccide per restare lucido e a ogni notte perde un altro pezzo della sua umanità. Man mano che la sanità cala arrivano le allucinazioni visive: quando ti volti, lo spazio intorno a te è cambiato, e il giocatore perde l'orientamento. Non esiste un ultimo giorno: la partita finisce quando ti prendono, e conta solo fin dove sei arrivato.</span><span lang="en">Joe runs a filthy late-night burger joint and chats with everyone who walks in. The ones who slight him end up in tomorrow's patties. A first-person psychological horror roguelike: you are not the victim, you are the psychopath, a lonely man who kills to stay sane and loses another piece of his humanity every night. As sanity drops, visual hallucinations set in: when you turn around, the space around you has changed, and the player loses their bearings. There is no last day: the run ends when they catch you, and all that counts is how far you got.</span></p>
+      <p class="facts"><span><span lang="it">Horror psicologico</span><span lang="en">Psychological horror</span></span><span>Roguelike</span><span>Splatter · stealth</span><span><span lang="it">Gestionale</span><span lang="en">Management</span></span><span><span lang="it">Prima persona</span><span lang="en">First person</span></span><span>PC · Steam Deck</span><span>Unreal Engine 5</span><span>PEGI 16</span></p>
     </div>
   </div>
   <div class="cascade">
@@ -1172,6 +1181,7 @@ footer a.soc:hover, footer a.soc:focus-visible { color: var(--night); background
     function px(v) { return Math.round(v * 10) / 10 + "px"; }
     function layout() {
       var desk = window.innerWidth > 900, wrap = hero.querySelector(".wrap"), cs = getComputedStyle(wrap);
+      if (!desk) { hero.style.minHeight = ""; copy.style.zoom = ""; return; }
       /* 1. the whole hero fits the first screen: shrink the copy only if it has to */
       var avail = window.innerHeight - (nav ? nav.offsetHeight : 0);
       if (desk) {
